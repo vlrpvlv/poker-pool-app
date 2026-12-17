@@ -1469,6 +1469,113 @@ button:disabled {
   .setup-card h2 { font-size: 1.55rem; }
   .name-form input, .name-form button { min-height: 44px; }
 }
+
+/* Final layout: one accent, one surface and an explicit gap between actions. */
+body:has(.setup-page), body:has(.game-page) {
+  min-height: 100dvh;
+  background: #f5f5ef;
+}
+.setup-page, .game-page {
+  --line: #dfe3de;
+}
+.setup-page {
+  padding-block: clamp(1.15rem, 3vw, 2.75rem);
+  gap: clamp(1rem, 3vw, 2.25rem);
+}
+.setup-intro .brand-lockup {
+  gap: .6rem;
+}
+.setup-feature-grid {
+  gap: 0;
+  margin: .9rem 0 .65rem;
+  padding: .7rem 0;
+  border-block: 1px solid var(--line);
+}
+.setup-feature-grid article {
+  min-width: 0;
+  padding: 0 .65rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  align-content: start;
+}
+.setup-feature-grid article:first-child { padding-left: 0; }
+.setup-feature-grid article + article { border-inline-start: 1px solid var(--line); }
+.setup-feature-grid span { color: #53666a; }
+.setup-intro .local-note { color: #53666a; }
+.setup-intro .local-note span {
+  width: auto;
+  height: auto;
+  padding: 0;
+  background: transparent;
+  color: #286848;
+  font-weight: 800;
+}
+.setup-card {
+  box-shadow: none;
+  background: #fffefa;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.setup-card h2 { margin-top: 0; }
+.setup-card .name-form > div {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .5rem;
+}
+.setup-card .name-form input, .setup-card .name-form button {
+  min-height: 46px;
+  height: 46px;
+  padding-inline: .65rem;
+  border-radius: 10px;
+  font-size: 1rem;
+}
+.setup-card .name-form button {
+  background: #f1f4f4;
+  color: #173a5d;
+  border: 1px solid #d5dfe1;
+  font-size: .84rem;
+}
+.setup-card .deal-button {
+  min-height: 48px;
+  margin-top: .85rem;
+  border-radius: 11px;
+  box-shadow: none;
+}
+.setup-card .setup-rules {
+  display: block;
+  width: fit-content;
+  min-height: 44px;
+  margin: .35rem auto 0;
+  color: #415c70;
+}
+.setup-player { background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
+.setup-player .remove-player { width: 44px; height: 44px; background: transparent; }
+.table-panel, .players-panel, .player-card { box-shadow: none; border-color: var(--line); }
+.table-panel { min-height: 0; }
+.setup-page :is(button, input):focus-visible, .game-page button:focus-visible {
+  outline: 2px solid #265987;
+  outline-offset: 2px;
+}
+@media (max-width: 720px) {
+  .setup-page { width: min(calc(100% - 1.5rem), 620px); gap: .8rem; }
+  .setup-card { padding: .95rem; }
+  .setup-feature-grid article { padding-inline: .5rem; }
+  .table-panel, .players-panel, .player-card { border-radius: 16px; }
+  .game-header { min-height: 58px; gap: .3rem; }
+  .game-header .brand-lockup--small { gap: .35rem; white-space: nowrap; }
+  .game-header .brand-lockup--small .brand-ball { width: 1.85rem; height: 1.85rem; }
+  .game-header .brand-lockup--small b { font-size: .9rem; }
+  .header-actions { gap: .3rem; }
+  .header-actions > :is(.deck-counter, .icon-button) { padding-inline: .45rem; }
+  .header-actions :is(.deck-counter b, .icon-button) { white-space: nowrap; font-size: .72rem; }
+  .deck-counter { gap: .3rem; }
+  .deck-counter > span { display: none; }
+  .players-panel, .table-panel { padding: .8rem; }
+  .table-heading h1 { font-size: 1.65rem; line-height: 1.14; }
+  .game-page .toast { top: max(4rem, env(safe-area-inset-top, 0px)); bottom: auto; pointer-events: none; }
+
+  .action-bar { padding-bottom: calc(.65rem + env(safe-area-inset-bottom, 0px)); }
+}
 </style>
   </head>
   <body>
